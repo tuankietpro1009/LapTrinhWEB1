@@ -1,50 +1,82 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.dhv.Course" %>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Quản lý Môn học</title>
-    <style>table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }</style>
+    <meta charset="UTF-8">
+    <title>Cửa Hàng Xe TPHCM</title>
+    <!-- Nhận diện file CSS kính mờ -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .manage-container { width: 90%; max-width: 1000px; }
+        .form-inline { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .form-inline .form-group { margin-bottom: 0; }
+        .form-inline .form-group:nth-child(2) { flex: 1; } 
+        .form-inline .form-group:nth-child(3) { flex: 2; } 
+        .form-inline button { width: auto; padding: 0 30px; margin: 0; height: 45px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; color: white; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 10px; overflow: hidden; }
+        th, td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); text-align: left; }
+        th { background: rgba(255,255,255,0.2); font-weight: bold; font-size: 16px; }
+        td button { background: rgba(255, 71, 87, 0.8); border: none; padding: 8px 15px; color: white; border-radius: 5px; cursor: pointer; font-weight: bold; width: auto; margin: 0; }
+        td button:hover { background: rgba(255, 71, 87, 1); box-shadow: 0 0 10px rgba(255, 71, 87, 0.5); }
+    </style>
 </head>
 <body>
-    <h1>Quản lý Môn học</h1>
-    
-    <!-- Form Thêm Môn Học -->
-    <form action="CourseServlet" method="POST">
-        <input type="hidden" name="action" value="add">
-        <input type="text" name="name" placeholder="Tên môn học" required>
-        <input type="text" name="description" placeholder="Mô tả">
-        <button type="submit">Thêm môn học</button>
-    </form>
+    <div class="container manage-container">
+        <h1>Cửa Hàng Xe TPHCM</h1>
+        
+        <form action="CourseServlet" method="POST" class="form-inline">
+            <input type="hidden" name="action" value="add">
+            
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Tên xe (VD: Honda Wave, Moto PKL...)" required>
+            </div>
+            
+            <div class="form-group">
+                <!-- Đổi gợi ý để gộp chung Tình trạng & Giá tiền -->
+                <input type="text" name="description" placeholder="Tình trạng & Giá (VD: Lên tay thắng real, phuộc xịn - 20 Củ)">
+            </div>
+            
+            <button type="submit">Thêm xe</button>
+        </form>
 
-    <br>
-    <!-- Bảng danh sách -->
-    <table>
-        <tr>
-            <th>ID</th> <th>Tên Môn</th> <th>Mô tả</th> <th>Thao tác</th>
-        </tr>
-        <% 
-            List<Course> courses = (List<Course>) request.getAttribute("courseList");
-            if(courses != null) {
-                for(Course c : courses) { 
-        %>
-        <tr>
-            <td><%= c.getId() %></td>
-            <td><%= c.getName() %></td>
-            <td><%= c.getDescription() %></td>
-            <td>
-                <!-- Form Xóa -->
-                <form action="CourseServlet" method="POST" style="display:inline;">
-                    <input type="hidden" name="action" value="delete">
-                    <input type="hidden" name="id" value="<%= c.getId() %>">
-                    <button type="submit" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</button>
-                </form>
-            </td>
-        </tr>
-        <% 
+        <table>
+            <tr>
+                <!-- Đổi ID thành STT -->
+                <th>STT</th>
+                <th>Tên Xe</th>
+                <!-- Đổi tiêu đề cột -->
+                <th>Tình trạng & Giá bán</th>
+                <th>Thao tác</th>
+            </tr>
+            <% 
+                List<Course> courses = (List<Course>) request.getAttribute("courseList");
+                if(courses != null) {
+                    // Tạo một biến đếm bắt đầu từ 1
+                    int stt = 1; 
+                    for(Course c : courses) { 
+            %>
+            <tr>
+                <!-- In ra số thứ tự tăng dần đều 1, 2, 3... -->
+                <td><%= stt++ %></td>
+                <td><%= c.getName() %></td>
+                <td><%= c.getDescription() %></td>
+                <td>
+                    <form action="CourseServlet" method="POST" style="display:inline; margin: 0;">
+                        <input type="hidden" name="action" value="delete">
+                        <!-- ID thật của Database vẫn được giữ ở đây nhưng giấu đi, để lúc xóa không bị nhầm xe -->
+                        <input type="hidden" name="id" value="<%= c.getId() %>">
+                        <button type="submit" onclick="return confirm('Bạn có chắc chắn muốn xóa xe này?')">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            <% 
+                    } 
                 } 
-            } 
-        %>
-    </table>
+            %>
+        </table>
+    </div>
 </body>
 </html>

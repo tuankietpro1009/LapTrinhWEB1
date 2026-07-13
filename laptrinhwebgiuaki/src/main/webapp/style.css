@@ -1,0 +1,153 @@
+@property --rgb-color {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url(https://images.wallpapersden.com/image/download/4k-artistic-landscape_bWpoZWiUmZqaraWkpJRobWllrWdma2U.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    background-color: #f9f9f9;
+    font-family: sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    /* Thay đổi sang màu gradient loãng để tạo độ phản chiếu ánh sáng giống mặt kính thật */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)); 
+
+    /* Giảm blur từ 15px xuống 6px để nhìn xuyên thấu background rõ hơn hẳn */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    /* Viền sắc nét hơn */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    overflow: hidden;
+
+    --rgb-color: 0;
+    box-shadow: 0px 5px 25px hsl(var(--rgb-color), 100%, 50%);
+    animation: rgb-shadow-only 2s linear infinite;
+}
+
+@keyframes rgb-shadow-only{
+    0%{
+        --rgb-color: 0;
+    }
+    100% {
+        --rgb-color: 360;
+    }
+}
+
+h1{
+    text-align: center;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Thêm bóng chữ cho nổi bật */
+}
+
+.form-group{
+    margin-bottom: 20px;
+    position: relative;
+}
+
+label{
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+input {
+    background-color: transparent; /* Giữ nguyên trong suốt hoàn toàn */
+    
+    /* Tăng độ đậm viền của ô input lên một chút để tách khối pha lê rõ ràng hơn */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    /* Loại bỏ bóng đen cũ, dùng bóng đổ nhẹ màu trắng ở viền ngoài tạo khối nổi */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    
+    border-radius: 4px;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    color: #fff; 
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.05); /* Hơi sáng lên một chút khi click vào */
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+input::placeholder {
+    /* Sửa lại Opacity thành 0.6 để chữ gợi ý hiện lên mờ mờ tinh tế chứ không biến mất */
+    color: rgba(255, 255, 255, 0.6); 
+}
+
+small{
+    visibility: hidden;
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    font-size: 12px;
+}
+
+button {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.08); 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    
+    color: white;
+    display: block;
+    font-size: 1rem;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0px 6px 20px rgba(255, 255, 255, 0.2);
+}   
+
+.form-group.error input{
+    border-color: #e74c3c;
+    background-color: rgba(231, 76, 60, 0.1); /* Thêm nền đỏ trong suốt nhẹ khi lỗi */
+}
+
+.form-group.success input{
+    border-color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.1); /* Thêm nền xanh trong suốt nhẹ khi chuẩn */
+}
+
+.form-group.error small{
+    visibility: visible;
+    color: #e74c3c;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
