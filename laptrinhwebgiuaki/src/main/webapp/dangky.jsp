@@ -43,6 +43,10 @@
             </div>
             
             <button type="submit">Register</button>
+
+            <div style="text-align: center; margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.8);">
+                Already have an account? <a href="login.jsp" style="color: white; font-weight: bold; text-decoration: none; transition: 0.3s;">Login</a>
+            </div>
         </form>
     </div>
 

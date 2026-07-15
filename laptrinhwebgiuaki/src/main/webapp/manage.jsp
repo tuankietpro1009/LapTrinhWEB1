@@ -26,6 +26,12 @@
 <body>
     <div class="container manage-container">
         <h1>Cửa Hàng Xe TPHCM</h1>
+
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="logout.jsp" style="color: white; text-decoration: none; padding: 10px 20px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4); border-radius: 5px; font-weight: bold; transition: 0.3s;">
+                Đăng xuất
+            </a>
+        </div>
         
         <form action="CourseServlet" method="POST" class="form-inline">
             <input type="hidden" name="action" value="add">
